@@ -16,6 +16,7 @@
   .label{font-size:16px;color:#555}
   .time{font-size:46px;font-weight:800;color:var(--g-dark);line-height:1.2;margin:4px 0}
   .days{font-size:16px;color:#555}
+  .off{display:inline-block;background:#ffe1e0;color:var(--red);font-weight:700;font-size:17px;padding:4px 14px;border-radius:10px;margin:2px 0 8px}
   .status{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:17px}
   .open{background:#d8f5c8;color:var(--g-dark)}
   .closed{background:#ffe1e0;color:var(--red)}
@@ -30,8 +31,9 @@
 <header><h1>⏰ เวลาเปิดร้าน ซิทเครป</h1></header>
 <div class="wrap">
   <div class="card">
-    <div class="label">ร้านเปิด</div>
+    <div class="label">เปิดทุกวัน ยกเว้นวันพุธ</div>
     <div class="time">17:00 – 22:00</div>
+    <div class="off">🚫 หยุดทุกวันพุธ</div>
     <div class="days">ทำตามคิว · สั่งล่วงหน้าได้</div>
     <div id="status" class="status"></div>
     <div id="sub" class="sub"></div>
@@ -42,20 +44,26 @@
 </div>
 <script>
   // เวลาไทย (UTC+7) ไม่ขึ้นกับโซนเวลาเครื่องลูกค้า
+  const OPEN = 17*60, CLOSE = 22*60, OFF_DAY = 3; // 3 = วันพุธ
+  const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
   const now = new Date(Date.now() + 7*3600*1000);
+  const day = now.getUTCDay();
   const m = now.getUTCHours()*60 + now.getUTCMinutes();
-  const OPEN = 17*60, CLOSE = 22*60;
   const st = document.getElementById('status'), sub = document.getElementById('sub');
-  if (m >= OPEN && m < CLOSE) {
+  const dur = n => (n >= 1440 ? Math.floor(n/1440) + ' วัน ' : '') + (n % 1440 >= 60 ? Math.floor(n % 1440 / 60) + ' ชม. ' : '') + (n % 60) + ' นาที';
+  if (day !== OFF_DAY && m >= OPEN && m < CLOSE) {
     st.textContent = '🟢 ตอนนี้ร้านเปิดอยู่';
     st.className = 'status open';
-    const left = CLOSE - m;
-    sub.textContent = 'ปิดในอีก ' + (left >= 60 ? Math.floor(left/60) + ' ชม. ' : '') + (left % 60) + ' นาที';
+    sub.textContent = 'ปิดในอีก ' + dur(CLOSE - m);
   } else {
-    st.textContent = '🔴 ตอนนี้ร้านปิด';
+    st.textContent = day === OFF_DAY ? '🔴 วันนี้ร้านหยุด (วันพุธ)' : '🔴 ตอนนี้ร้านปิด';
     st.className = 'status closed';
-    const wait = m < OPEN ? OPEN - m : 24*60 - m + OPEN;
-    sub.textContent = (m < OPEN ? 'เปิดวันนี้ 17:00' : 'เปิดพรุ่งนี้ 17:00') + ' (อีก ' + (wait >= 60 ? Math.floor(wait/60) + ' ชม. ' : '') + (wait % 60) + ' นาที)';
+    // หาวันเปิดถัดไป ข้ามวันพุธ
+    let add = (day !== OFF_DAY && m < OPEN) ? 0 : 1;
+    while ((day + add) % 7 === OFF_DAY) add++;
+    const wait = add*1440 + OPEN - m;
+    const when = add === 0 ? 'วันนี้' : add === 1 ? 'พรุ่งนี้ (วัน' + DAYS[(day+1)%7] + ')' : 'วัน' + DAYS[(day+add)%7];
+    sub.textContent = 'เปิด' + when + ' 17:00 (อีก ' + dur(wait) + ')';
   }
 </script>
 </body>
