@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เวลาเปิดร้าน ซิทเครป</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--g-dark:#17661b;--g:#2f9a22;--yellow:#ffd60a;--bg:#e9f4dc;--red:#e53935}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Kanit',sans-serif;background:var(--bg);color:#222;min-height:100vh}
+  header{background:var(--g-dark);color:#fff;text-align:center;padding:14px 12px}
+  header h1{font-size:22px;font-weight:700}
+  .wrap{max-width:480px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+  .label{font-size:16px;color:#555}
+  .time{font-size:46px;font-weight:800;color:var(--g-dark);line-height:1.2;margin:4px 0}
+  .days{font-size:16px;color:#555}
+  .status{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:17px}
+  .open{background:#d8f5c8;color:var(--g-dark)}
+  .closed{background:#ffe1e0;color:var(--red)}
+  .sub{font-size:14px;color:#666;margin-top:8px}
+  .btn{display:block;text-align:center;font-size:19px;font-weight:700;padding:14px;border-radius:999px;text-decoration:none;margin-top:14px}
+  .order{background:var(--yellow);color:var(--g-dark);box-shadow:0 3px 0 #c9a800}
+  .map{background:#fff;color:var(--g-dark);border:2px solid var(--g)}
+  .note{font-size:13px;color:#666;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<header><h1>⏰ เวลาเปิดร้าน ซิทเครป</h1></header>
+<div class="wrap">
+  <div class="card">
+    <div class="label">ร้านเปิด</div>
+    <div class="time">17:00 – 22:00</div>
+    <div class="days">ทำตามคิว · สั่งล่วงหน้าได้</div>
+    <div id="status" class="status"></div>
+    <div id="sub" class="sub"></div>
+  </div>
+  <a class="btn order" href="https://liff.line.me/2008739884-92cBWC4G">สั่งเครปเลย 🛒</a>
+  <a class="btn map" href="https://maps.app.goo.gl/URoV5Kudvt7ftKg67">📍 นำทางไปร้าน</a>
+  <p class="note">วันหยุดพิเศษ ร้านจะแจ้งในแชท LINE</p>
+</div>
+<script>
+  // เวลาไทย (UTC+7) ไม่ขึ้นกับโซนเวลาเครื่องลูกค้า
+  const now = new Date(Date.now() + 7*3600*1000);
+  const m = now.getUTCHours()*60 + now.getUTCMinutes();
+  const OPEN = 17*60, CLOSE = 22*60;
+  const st = document.getElementById('status'), sub = document.getElementById('sub');
+  if (m >= OPEN && m < CLOSE) {
+    st.textContent = '🟢 ตอนนี้ร้านเปิดอยู่';
+    st.className = 'status open';
+    const left = CLOSE - m;
+    sub.textContent = 'ปิดในอีก ' + (left >= 60 ? Math.floor(left/60) + ' ชม. ' : '') + (left % 60) + ' นาที';
+  } else {
+    st.textContent = '🔴 ตอนนี้ร้านปิด';
+    st.className = 'status closed';
+    const wait = m < OPEN ? OPEN - m : 24*60 - m + OPEN;
+    sub.textContent = (m < OPEN ? 'เปิดวันนี้ 17:00' : 'เปิดพรุ่งนี้ 17:00') + ' (อีก ' + (wait >= 60 ? Math.floor(wait/60) + ' ชม. ' : '') + (wait % 60) + ' นาที)';
+  }
+</script>
+</body>
+</html>
