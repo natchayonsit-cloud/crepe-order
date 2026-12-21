@@ -152,6 +152,7 @@ body{
 }
 .info textarea{min-height:64px; resize:vertical}
 .info .hint{font-size:13px; color:var(--muted); margin-top:6px}
+.info .hint.wait{background:#fff6cc; color:#7a5d00; border-radius:10px; padding:8px 10px; margin-top:8px}
 
 /* แถบล่าง */
 .bar{
@@ -215,8 +216,9 @@ body{
   <section class="info">
     <label>ชื่อผู้สั่ง <small>(ไม่ใส่ก็ได้)</small></label>
     <input id="cName" maxlength="40" placeholder="เช่น น้องมิ้น">
-    <label>มารับประมาณกี่โมง <small>(ไม่ใส่ = รับเร็วที่สุด)</small></label>
-    <input id="cTime" type="time">
+    <label>อยากได้ประมาณกี่โมง <small>(ไม่ใส่ = เร็วที่สุด)</small></label>
+    <input id="cTime" type="time" min="17:00" max="21:45" step="300">
+    <div class="hint wait">⏳ เวลานี้ยังไม่ใช่เวลาจริง ร้านจะตอบกลับในแชทว่าได้ประมาณกี่โมง ตามคิวที่มี</div>
     <label>หมายเหตุถึงร้าน</label>
     <textarea id="cNote" maxlength="300" placeholder="เช่น ไม่เอาผัก, ซอสน้อย, ใส่ถุงแยก"></textarea>
     <div class="hint">⏰ ร้านเปิด 17:00 – 22:00 · หยุดวันพุธ · ทำตามคิว</div>
@@ -230,7 +232,7 @@ body{
       <button class="btn btn-rand" onclick="randomSheet()">🎲 สุ่มเมนู</button>
     </div>
     <button class="btn btn-send" onclick="openSummary()">
-      <span>🧾 สรุป & ชำระเงิน</span><b><span id="total">0</span> บาท</b>
+      <span>🧾 สรุป & ส่งออเดอร์</span><b><span id="total">0</span> บาท</b>
     </button>
   </div>
 </div>
@@ -462,6 +464,8 @@ function randomSheet(){
 
 /* ====== สรุป ====== */
 function validate(){
+  const tm = cTime.value;
+  if(tm && (tm < "17:00" || tm > "21:45")) return "เวลาที่อยากได้ต้องอยู่ระหว่าง 17:00 – 21:45 (ร้านปิด 22:00)";
   for(let i = 0; i < sheets.length; i++){
     const s = sheets[i];
     if(s.mode === "rec" && s.rec === null) return `แผ่นที่ ${i+1}: เลือกเมนูแนะนำ 1 อย่าง`;
@@ -475,7 +479,7 @@ function buildText(){
   let t = "🧾 สั่งเครป ซิทเครป\n";
   const name = cName.value.trim(), time = cTime.value, note = cNote.value.trim();
   if(name) t += `👤 ${name}\n`;
-  t += `⏰ รับ: ${time ? time + " น." : "เร็วที่สุด"}\n`;
+  t += `⏰ อยากได้: ${time ? "ประมาณ " + time + " น." : "เร็วที่สุด"} (รอร้านยืนยัน)\n`;
 
   sheets.forEach((s,i) => {
     t += `\n🍽 แผ่นที่ ${i+1}${s.qty > 1 ? ` × ${s.qty}` : ""} — ${sheetPrice(s)} บาท\n`;
@@ -491,7 +495,8 @@ function buildText(){
   });
   if(note) t += `\n📝 ${note}\n`;
   t += `\n💰 รวม ${sheets.reduce((n,s) => n + s.qty, 0)} ชิ้น ${grandTotal()} บาท`;
-  t += `\n📌 สแกน QR ด้านล่างเพื่อชำระเงิน แล้วส่งสลิปในแชทนี้ได้เลย`;
+  t += `\n⏳ รอร้านยืนยันเวลาในแชทนี้ก่อนนะคะ`;
+  t += `\n💳 ร้านยืนยันแล้วค่อยสแกน QR ด้านล่างชำระเงิน แล้วส่งสลิปในแชทนี้`;
   return t;
 }
 
@@ -519,8 +524,9 @@ async function sendOrder(){
       {type:"image", originalContentUrl:QR_URL, previewImageUrl:QR_URL},
     ]);
     closePop();
-    toast("ส่งรายการแล้ว ขอบคุณค่ะ 💚");
-    setTimeout(() => liff.closeWindow(), 900);
+    showPop("ส่งออเดอร์แล้ว 💚", "⏳ รอร้านตอบกลับในแชทว่าได้ประมาณกี่โมงนะคะ\n\nร้านยืนยันเวลาแล้วค่อยโอนเงิน ยังไม่ต้องโอนตอนนี้", [
+      {label:"กลับไปที่แชท", cls:"btn-send", fn:() => liff.closeWindow()},
+    ]);
   }catch(e){
     showPop("ส่งไม่สำเร็จ", "ลองปิดหน้านี้แล้วกดเมนู \"สั่งเครป\" จากแชทร้านอีกครั้ง\nหรือคัดลอกรายการไปวางในแชทเองก็ได้\n\n(" + (e.message || e) + ")", [
       {label:"ปิด", cls:"btn-ghost", fn:closePop},
