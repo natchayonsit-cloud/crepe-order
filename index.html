@@ -2,444 +2,582 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<title>สั่งเครป</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สั่งเครป · ซิทเครป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-
 <style>
-
+:root{
+  --g-dark:#17661b; --g:#2f9a22; --g-light:#7cc943; --lime:#c6ef7a;
+  --yellow:#ffd60a; --red:#e53935; --cream:#fbfaf3; --bg:#e9f4dc;
+  --line:#06c755; --text:#1d2a14; --muted:#6b7a5e;
+}
+*{box-sizing:border-box}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding:20px;
-  background:#f2f3f5;
-  font-size:26px;
-  line-height:1.9;
+  margin:0; font-family:"Kanit",-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--text); font-size:16px; line-height:1.45;
+  -webkit-tap-highlight-color:transparent;
 }
 
+/* ===== หัวร้าน ===== */
+.hero{
+  background:radial-gradient(circle at 80% 0%,#a6e05a 0,transparent 55%),
+             linear-gradient(160deg,#4fb52a 0%,#2a8f1f 55%,#17661b 100%);
+  color:#fff; padding:22px 18px 46px; text-align:center; position:relative;
+}
+.hero .tag{
+  display:inline-block; background:var(--g-dark); border-radius:99px;
+  padding:3px 14px; font-size:14px; font-weight:500;
+}
+.hero h1{
+  margin:4px 0 0; font-size:46px; font-weight:800; line-height:1.1;
+  text-shadow:0 3px 0 var(--g-dark),0 6px 14px rgba(0,0,0,.25);
+}
+.hero h1 span{color:var(--yellow)}
+.hero .price{
+  display:inline-block; margin-top:10px; background:var(--yellow); color:var(--g-dark);
+  font-weight:700; border-radius:12px; padding:4px 14px; font-size:17px;
+  box-shadow:0 3px 0 #c9a400;
+}
+.hero .price b{color:var(--red); font-size:22px}
+.steps{display:flex; justify-content:center; gap:6px; margin-top:12px; font-size:13px}
+.steps div{background:rgba(255,255,255,.18); border-radius:99px; padding:3px 10px}
+
+.wrap{max-width:560px; margin:-28px auto 0; padding:0 12px; position:relative}
+
+/* ===== การ์ดแต่ละแผ่น ===== */
 .sheet{
-  background:#fff;
-  padding:26px;
-  border-radius:24px;
-  margin-bottom:30px;
-  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  background:var(--cream); border-radius:20px; margin-bottom:16px;
+  box-shadow:0 4px 14px rgba(23,102,27,.15); overflow:hidden;
 }
-
-h2{
-  font-size:40px;
-  margin:0 0 20px;
+.sheet-head{
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--g-dark); color:#fff; padding:10px 14px;
 }
-
-.section-title{
-  font-size:32px;
-  font-weight:bold;
-  margin:30px 0 18px;
+.sheet-head h2{margin:0; font-size:20px; font-weight:700}
+.sheet-head .del{
+  background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:10px;
+  padding:4px 10px; font:inherit; font-size:14px;
 }
+.sheet-body{padding:12px 14px 16px}
 
-.grid-2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
+.tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#e3ecd6; padding:4px; border-radius:14px}
+.tabs button{
+  border:0; border-radius:11px; padding:9px 4px; font:inherit; font-weight:600;
+  background:transparent; color:var(--muted);
 }
+.tabs button.on{background:#fff; color:var(--g-dark); box-shadow:0 2px 6px rgba(0,0,0,.1)}
 
-.option{
-  border:2px solid #e0e0e0;
-  border-radius:22px;
-  padding:22px 20px;
-  font-size:28px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  background:#fafafa;
+.sec{
+  display:flex; align-items:baseline; gap:8px; margin:16px 0 8px;
+  font-weight:700; font-size:17px; color:var(--g-dark);
 }
-
-.option input{
-  transform:scale(2.2);
-  accent-color:#06c755;
+.sec .num{
+  width:26px; height:26px; border-radius:50%; background:var(--g); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex:none;
+  align-self:center;
 }
+.sec small{font-weight:400; color:var(--muted); font-size:13px}
+.sec .cnt{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted)}
+.sec .cnt.full{color:var(--red)}
 
-.sticky-bar{
-  position:fixed;
-  left:0;right:0;bottom:0;
-  background:#fff;
-  padding:18px 20px 22px;
-  box-shadow:0 -6px 16px rgba(0,0,0,.2);
-  z-index:999;
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.grid.two{grid-template-columns:1fr 1fr}
+
+.opt{
+  position:relative; border:2px solid #e2e6d9; background:#fff; border-radius:14px;
+  padding:6px 4px 7px; text-align:center; font:inherit; font-size:14px; color:var(--text);
+  line-height:1.25; min-height:96px; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:3px; transition:transform .08s;
 }
-
-.total-box{
-  font-size:34px;
-  font-weight:bold;
-  text-align:center;
-  margin-bottom:14px;
+.opt:active{transform:scale(.96)}
+.opt .pic{
+  width:52px; height:52px; border-radius:50%; object-fit:cover; background:#f1f3ea;
+  display:flex; align-items:center; justify-content:center; font-size:28px;
 }
-
-button{
-  width:100%;
-  padding:26px;
-  font-size:30px;
-  border-radius:26px;
-  border:none;
-  margin-bottom:12px;
+.opt .pr{font-size:12px; font-weight:600; color:#fff; background:var(--g); border-radius:99px; padding:0 7px}
+.opt .pr.hi{background:var(--red)}
+.opt .pr.free{background:#cfd8c2; color:#4b5a3e}
+.opt .new{
+  position:absolute; top:-6px; right:-4px; background:var(--red); color:#fff;
+  font-size:10px; font-weight:700; border-radius:8px; padding:1px 6px;
 }
-
-.btn-add{background:#2563eb;color:#fff;font-weight:bold}
-.btn-random{background:#f59e0b;color:#fff;font-weight:bold}
-.btn-submit{background:#06c755;color:#fff;font-weight:bold}
-
-.popup-bg{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.6);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2000;
+.opt.on{border-color:var(--g); background:#effbe4; box-shadow:0 0 0 2px var(--lime) inset}
+.opt.on::after{
+  content:"✓"; position:absolute; top:4px; left:6px; width:20px; height:20px; border-radius:50%;
+  background:var(--g); color:#fff; font-size:13px; font-weight:700; line-height:20px;
 }
+.opt.plain{min-height:48px; justify-content:center; flex-direction:row; padding:10px 6px}
+.opt.none{min-height:auto; color:var(--muted)}
 
-.popup{
-  background:#fff;
-  padding:30px;
-  border-radius:26px;
-  width:90%;
-  max-width:420px;
-  text-align:center;
+/* เมนูแนะนำ */
+.rec-group{margin:14px 0 6px; font-weight:700; color:var(--g-dark)}
+.rec{
+  width:100%; display:flex; align-items:center; gap:10px; border:2px solid #e2e6d9;
+  background:#fff; border-radius:14px; padding:10px 12px; margin-bottom:8px;
+  font:inherit; text-align:left; color:var(--text); position:relative;
 }
-
-.popup h3{
-  font-size:34px;
-  margin-bottom:20px;
+.rec .ic{font-size:24px}
+.rec .nm{flex:1; font-size:15px}
+.rec .pp{
+  background:var(--g-dark); color:#fff; font-weight:700; border-radius:10px;
+  padding:2px 10px; font-size:16px; white-space:nowrap;
 }
+.rec .new{position:static; background:var(--red); color:#fff; font-size:10px; font-weight:700; border-radius:8px; padding:1px 6px; margin-left:4px}
+.rec.on{border-color:var(--g); background:#effbe4; box-shadow:0 0 0 2px var(--lime) inset}
 
-.popup p{
-  font-size:26px;
-  margin-bottom:24px;
+/* จำนวน + ราคาแผ่นนี้ */
+.foot{
+  display:flex; align-items:center; justify-content:space-between; margin-top:16px;
+  padding-top:12px; border-top:2px dashed #dfe5d3;
 }
-
-.popup button{
-  background:#06c755;
-  color:#fff;
-  font-size:30px;
+.qty{display:flex; align-items:center; gap:4px}
+.qty button{
+  width:38px; height:38px; border-radius:50%; border:0; background:var(--g); color:#fff;
+  font-size:22px; font-weight:700; line-height:1;
 }
+.qty span{min-width:34px; text-align:center; font-size:20px; font-weight:700}
+.sub{font-size:15px; color:var(--muted)}
+.sub b{font-size:22px; color:var(--g-dark)}
 
+/* ข้อมูลผู้สั่ง */
+.info{background:var(--cream); border-radius:20px; padding:14px; margin-bottom:16px; box-shadow:0 4px 14px rgba(23,102,27,.15)}
+.info label{display:block; font-weight:600; color:var(--g-dark); margin:8px 0 4px; font-size:15px}
+.info label small{font-weight:400; color:var(--muted)}
+.info input,.info textarea{
+  width:100%; border:2px solid #e2e6d9; border-radius:12px; padding:10px 12px;
+  font:inherit; background:#fff;
+}
+.info textarea{min-height:64px; resize:vertical}
+.info .hint{font-size:13px; color:var(--muted); margin-top:6px}
+
+/* แถบล่าง */
+.bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 16px rgba(0,0,0,.15);
+}
+.bar-in{max-width:560px; margin:0 auto}
+.bar-row{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px}
+.btn{
+  border:0; border-radius:14px; padding:11px; font:inherit; font-weight:700; font-size:16px; color:#fff;
+}
+.btn-add{background:var(--g)}
+.btn-rand{background:#f4a20c}
+.btn-send{
+  width:100%; background:var(--line); font-size:18px; padding:13px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.btn-send b{background:rgba(0,0,0,.15); border-radius:10px; padding:2px 12px}
+
+/* ป๊อปอัป */
+.pop-bg{
+  position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:100;
+  display:none; align-items:flex-end; justify-content:center;
+}
+.pop-bg.show{display:flex}
+.pop{
+  background:#fff; width:100%; max-width:560px; border-radius:22px 22px 0 0;
+  padding:18px 16px calc(16px + env(safe-area-inset-bottom)); max-height:88vh; overflow:auto;
+}
+.pop h3{margin:0 0 10px; color:var(--g-dark); font-size:21px}
+.pop pre{
+  white-space:pre-wrap; font:inherit; font-size:15px; background:var(--cream);
+  border-radius:14px; padding:12px; margin:0 0 12px;
+}
+.pop .row{display:grid; grid-template-columns:1fr 1.6fr; gap:8px}
+.btn-ghost{background:#eef1e8; color:var(--text)}
+
+.toast{
+  position:fixed; left:50%; top:16px; transform:translate(-50%,-80px); z-index:200;
+  background:var(--g-dark); color:#fff; border-radius:12px; padding:10px 16px;
+  font-size:15px; transition:transform .25s; max-width:90%; text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.toast.show{transform:translate(-50%,0)}
+.toast.err{background:var(--red)}
 </style>
 </head>
-
 <body>
 
-<div id="sheets"></div>
+<header class="hero">
+  <div class="tag">🇯🇵 เครปญี่ปุ่น</div>
+  <h1>ซิท<span>เครป</span></h1>
+  <div class="price">เริ่มต้น <b>20</b> บาท (แป้ง + แยม)</div>
+  <div class="steps"><div>① เลือกแยม</div><div>② ท็อปปิ้ง</div><div>③ ซอส</div></div>
+</header>
 
-<div class="sticky-bar" id="stickyBar">
-<div class="total-box">💰 ยอดรวม: <span id="total">0</span> บาท</div>
-<button class="btn-add" onclick="addSheet()">➕ เพิ่มแผ่น</button>
-<button class="btn-random" onclick="randomMenu()">🎲 เมนูสุ่ม (แป้งกรอบ)</button>
-<button class="btn-submit" onclick="sendOrder()">🧾 สรุป & ชำระเงิน</button>
+<main class="wrap">
+  <div id="sheets"></div>
+
+  <section class="info">
+    <label>ชื่อผู้สั่ง <small>(ไม่ใส่ก็ได้)</small></label>
+    <input id="cName" maxlength="40" placeholder="เช่น น้องมิ้น">
+    <label>มารับประมาณกี่โมง <small>(ไม่ใส่ = รับเร็วที่สุด)</small></label>
+    <input id="cTime" type="time">
+    <label>หมายเหตุถึงร้าน</label>
+    <textarea id="cNote" maxlength="300" placeholder="เช่น ไม่เอาผัก, ซอสน้อย, ใส่ถุงแยก"></textarea>
+    <div class="hint">⏰ ร้านเปิด 11:00 – 22:00 · ทำตามคิว</div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-row">
+      <button class="btn btn-add" onclick="addSheet()">➕ เพิ่มแผ่น</button>
+      <button class="btn btn-rand" onclick="randomSheet()">🎲 สุ่มเมนู</button>
+    </div>
+    <button class="btn btn-send" onclick="openSummary()">
+      <span>🧾 สรุป & ชำระเงิน</span><b><span id="total">0</span> บาท</b>
+    </button>
+  </div>
 </div>
 
-<div class="popup-bg" id="popup">
-<div class="popup">
-<h3>⚠️ แจ้งเตือน</h3>
-<p id="popupText"></p>
-<button onclick="closePopup()">ตกลง</button>
+<div class="pop-bg" id="pop" onclick="if(event.target===this)closePop()">
+  <div class="pop">
+    <h3 id="popTitle">สรุปรายการ</h3>
+    <pre id="popText"></pre>
+    <div class="row" id="popBtns"></div>
+  </div>
 </div>
-</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
+/* ====== ตั้งค่าร้าน ====== */
+const LIFF_ID = "2008739884-92cBWC4G";
+const QR_URL  = "https://raw.githubusercontent.com/natchayonsit-cloud/crepe-order/main/1766328773945.png";
+const BASE_PRICE = 20;                       // แป้ง + แยม
+const IMG = n => n ? `img/${n}.jpg` : "";    // รูปอยู่ในโฟลเดอร์ img/
 
-const LIFF_ID="2008739884-92cBWC4G";
-const QR_URL="https://raw.githubusercontent.com/natchayonsit-cloud/crepe-order/main/1766328773945.png";
+/* ====== เมนู (ตามใบติ๊กใบยาว ล่าสุด) ====== */
+const DOUGH = ["แป้งกรอบ","แป้งนิ่ม"];
 
-let sheetCount=0;
+const JAMS = [
+  {n:"ช็อกโกแลต",p:0,img:"jam_choc"},   {n:"สตรอว์เบอร์รี",p:0,img:"jam_straw"},
+  {n:"วนิลา",p:0,img:"jam_vanilla"},     {n:"กล้วย",p:0,img:"jam_banana"},
+  {n:"ใบเตย",p:0,img:"jam_pandan"},      {n:"ส้ม",p:0,img:"jam_orange"},
+  {n:"ชาไทย",p:0,img:"jam_thaitea"},     {n:"บลูเบอร์รี",p:0,img:"jam_blue"},
+  {n:"พริกเผา",p:0,img:"jam_chili",salty:1},{n:"พิซซ่า",p:5,img:"jam_pizza",salty:1},
+  {n:"เนยถั่ว",p:20,img:"jam_peanut"},   {n:"นูเทลล่า",p:15,img:"jam_nutella"},
+  {n:"โอวัลติน",p:20,img:"jam_ovo",isNew:1},{n:"บิสคอฟ",p:20,img:"jam_biscoff",isNew:1},
+];
+const SWEET = [
+  {n:"คอนเฟลก",p:5,img:"t_cornflake"},  {n:"โกโก้ครั้นช์",p:5,img:"t_cocoa"},
+  {n:"น้ำตาลสี",p:5,emo:"🍬"},           {n:"โอริโอ้บด",p:10,img:"t_oreo"},
+  {n:"กล้วย",p:10,img:"t_banana"},       {n:"ฝอยทอง",p:10,img:"t_foithong"},
+  {n:"เม็ดมะม่วง",p:10,img:"t_cashew"},  {n:"ลูกเกด",p:10,img:"t_raisin"},
+  {n:"เยลลี่แดง",p:10,img:"t_jelly"},    {n:"มาร์ชเมลโล่",p:10,img:"t_marsh"},
+];
+const SAVORY = [
+  {n:"หมูหยอง",p:10,img:"t_porkfloss"},  {n:"ไส้กรอก",p:10,img:"t_sausage"},
+  {n:"ปูอัด",p:10,img:"t_crab"},         {n:"ชีส",p:10,img:"t_cheese"},
+  {n:"ไข่",p:10,img:"t_egg"},            {n:"แฮม",p:10,img:"t_ham"},
+  {n:"สาหร่ายย่าง",p:10,img:"t_seaweed"},{n:"หมูสับ",p:10,emo:"🥩"},
+  {n:"ผักโขม",p:10,emo:"🥬",isNew:1},    {n:"ไข่กุ้ง",p:15,img:"t_shrimproe"},
+  {n:"ยำสาหร่าย",p:15,img:"t_yumseaweed"},
+];
+const SAUCES = [
+  {n:"มายองเนส",p:0,img:"s_mayo",salty:1}, {n:"ซอสมะเขือเทศ",p:0,img:"s_ketchup",salty:1},
+  {n:"ซอสพริก",p:0,img:"s_chili",salty:1}, {n:"นมข้น",p:0,img:"s_milk"},
+  {n:"ช็อกโกแลต",p:0,img:"s_choc"},        {n:"ทาโกะ",p:0,img:"s_tako",salty:1},
+  {n:"น้ำสลัด",p:5,img:"s_dressing",salty:1},{n:"ชีสดิป",p:5,img:"s_cheesedip",salty:1},
+];
+const LIMIT = {jams:2, sweet:5, savory:5, sauces:3};
 
-window.onload=async()=>{
-await liff.init({liffId:LIFF_ID});
-addSheet();
-adjustSafeArea();
-document.body.addEventListener("change",calcTotal);
-};
+const RECS = [
+  {g:"🥓 คาว", items:[
+    {n:"เครปพิซซ่า (ไข่+แฮม+ชีส)",p:50},
+    {n:"พิซซ่า+ไส้กรอก+แฮม+ปูอัด+หมูสับ+ชีสดิป",p:70},
+    {n:"ยำสาหร่ายปูอัดไข่กุ้ง",p:60},
+    {n:"ปูอัด x2 + ไข่กุ้ง + น้ำสลัด",p:60},
+    {n:"ปูอัด x2 สาหร่ายทาโกะ",p:50},
+    {n:"ไส้กรอก+ชีส+สาหร่ายทาโกะ",p:50,isNew:1},
+    {n:"ไข่+ปูอัด+ชีส",p:50},
+    {n:"ผักโขม+ไข่+ชีส",p:50,isNew:1},
+    {n:"หมูสับ+ไข่+พริกเผา",p:40},
+    {n:"พริกเผา+ไส้กรอก+ปูอัด",p:40},
+    {n:"พริกเผา+หมูหยอง",p:30},
+  ]},
+  {g:"🍫 หวาน", items:[
+    {n:"นูเทลล่า+กล้วย+ฝอยทอง",p:55},
+    {n:"เนยถั่ว+กล้วย",p:50},
+    {n:"เนยถั่ว+ฝอยทอง",p:50},
+    {n:"โอวัลติน+กล้วย",p:50,isNew:1},
+    {n:"บิสคอฟ+คอนเฟลก",p:45,isNew:1},
+    {n:"ใบเตย+ฝอยทอง+เม็ดมะม่วง",p:40},
+    {n:"ช็อกโกแลต+โกโก้ครั้นช์+เยลลี่แดง",p:35},
+  ]},
+];
+const ALL_RECS = RECS.flatMap(g => g.items);
+const LISTS = {jams:JAMS, sweet:SWEET, savory:SAVORY, sauces:SAUCES};
 
-function adjustSafeArea(){
-document.body.style.paddingBottom =
-document.getElementById("stickyBar").offsetHeight + 40 + "px";
+/* ====== สถานะ ====== */
+let sheets = [];
+let nextId = 1;
+
+function newSheet(){
+  return {id:nextId++, mode:"custom", dough:DOUGH[0], jams:[], noJam:false,
+          sweet:[], savory:[], sauces:[], noSauce:false, rec:null, qty:1};
 }
 
-window.addEventListener("resize",adjustSafeArea);
+/* ราคาแผ่นเดียว (ใช้ที่เดียว ทั้งบนจอและตอนส่ง) */
+function unitPrice(s){
+  if(s.mode === "rec") return s.rec === null ? 0 : ALL_RECS[s.rec].p;
+  const sum = (key) => s[key].reduce((t,i) => t + LISTS[key][i].p, 0);
+  return BASE_PRICE + sum("jams") + sum("sweet") + sum("savory") + sum("sauces");
+}
+const sheetPrice = s => unitPrice(s) * s.qty;
+const grandTotal = () => sheets.reduce((t,s) => t + sheetPrice(s), 0);
 
-function showPopup(msg){
-popupText.textContent = msg;
-popup.style.display="flex";
+/* ====== วาดหน้าจอ ====== */
+function optHTML(sid, key, item, idx, on){
+  const pic = item.img ? `<img class="pic" src="${IMG(item.img)}" alt="" loading="lazy">`
+                       : `<span class="pic">${item.emo || "🥞"}</span>`;
+  const pr = item.p > 0 ? `<span class="pr ${item.p >= 15 ? "hi" : ""}">+${item.p}</span>`
+                        : `<span class="pr free">ฟรี</span>`;
+  return `<button class="opt ${on ? "on" : ""}" data-sid="${sid}" data-act="toggle" data-key="${key}" data-i="${idx}">
+    ${item.isNew ? `<span class="new">ใหม่!</span>` : ""}${pic}<span>${item.n}</span>${pr}</button>`;
 }
 
-function closePopup(){
-popup.style.display="none";
+function secHTML(num, title, hint, key, s){
+  const n = s[key].length, max = LIMIT[key];
+  return `<div class="sec">${num ? `<span class="num">${num}</span>` : ""}${title}
+    <small>${hint}</small><span class="cnt ${n >= max ? "full" : ""}">${n}/${max}</span></div>
+    <div class="grid">${LISTS[key].map((it,i) => optHTML(s.id, key, it, i, s[key].includes(i))).join("")}</div>`;
 }
 
-function checkLimit(name,max,label){
-const c=document.querySelectorAll(`input[name="${name}"]:checked`).length;
-if(c>max){
-showPopup(`${label} เลือกได้ไม่เกิน ${max} อย่าง`);
-return false;
+function sheetHTML(s, no){
+  let body = `<div class="tabs">
+      <button class="${s.mode === "custom" ? "on" : ""}" data-sid="${s.id}" data-act="mode" data-v="custom">🥞 จัดสูตรเอง</button>
+      <button class="${s.mode === "rec" ? "on" : ""}" data-sid="${s.id}" data-act="mode" data-v="rec">⭐ เมนูแนะนำ</button>
+    </div>
+    <div class="sec">แป้ง</div>
+    <div class="grid two">${DOUGH.map(d =>
+      `<button class="opt plain ${s.dough === d ? "on" : ""}" data-sid="${s.id}" data-act="dough" data-v="${d}">${d}</button>`).join("")}
+    </div>`;
+
+  if(s.mode === "custom"){
+    body += secHTML(1, "แยม", "ฟรี 1–2 อย่าง (รวมในราคา 20)", "jams", s)
+      + `<div class="grid two" style="margin-top:8px">
+           <button class="opt plain none ${s.noJam ? "on" : ""}" data-sid="${s.id}" data-act="noJam">ไม่ทาแยม</button></div>`
+      + secHTML(2, "ท็อปปิ้งหวาน", "0–5 อย่าง", "sweet", s)
+      + secHTML("", "ท็อปปิ้งคาว", "0–5 อย่าง", "savory", s)
+      + secHTML(3, "ซอส", "ฟรี 1–3 อย่าง · ไม่เลือก = สูตรร้าน", "sauces", s)
+      + `<div class="grid two" style="margin-top:8px">
+           <button class="opt plain none ${s.noSauce ? "on" : ""}" data-sid="${s.id}" data-act="noSauce">ไม่ราดซอส</button></div>`;
+  } else {
+    body += RECS.map(g => `<div class="rec-group">${g.g}</div>` + g.items.map(it => {
+      const idx = ALL_RECS.indexOf(it);
+      return `<button class="rec ${s.rec === idx ? "on" : ""}" data-sid="${s.id}" data-act="rec" data-i="${idx}">
+        <span class="ic">${s.rec === idx ? "✅" : "⚪"}</span>
+        <span class="nm">${it.n}${it.isNew ? `<span class="new">ใหม่!</span>` : ""}</span>
+        <span class="pp">${it.p}.-</span></button>`;
+    }).join("")).join("");
+  }
+
+  body += `<div class="foot">
+      <div class="qty">
+        <button data-sid="${s.id}" data-act="qty" data-v="-1">−</button>
+        <span>${s.qty}</span>
+        <button data-sid="${s.id}" data-act="qty" data-v="1">+</button>
+      </div>
+      <div class="sub">แผ่นนี้ <b>${sheetPrice(s)}</b> บาท</div>
+    </div>`;
+
+  return `<div class="sheet-head"><h2>🥞 แผ่นที่ ${no}</h2>
+      ${sheets.length > 1 ? `<button class="del" data-sid="${s.id}" data-act="del">🗑 ลบ</button>` : ""}</div>
+    <div class="sheet-body">${body}</div>`;
 }
-return true;
+
+function render(){
+  const box = document.getElementById("sheets");
+  // วาดเฉพาะการ์ดที่มี ไม่ล้างทั้งหน้า (ไม่ให้จอเด้ง)
+  [...box.children].forEach(el => { if(!sheets.some(s => "s"+s.id === el.id)) el.remove(); });
+  sheets.forEach((s,i) => {
+    let el = document.getElementById("s"+s.id);
+    if(!el){ el = document.createElement("section"); el.className = "sheet"; el.id = "s"+s.id; box.appendChild(el); }
+    el.innerHTML = sheetHTML(s, i+1);
+  });
+  document.getElementById("total").textContent = grandTotal();
 }
 
-function addSheet(){
-sheetCount++;
+/* ====== กดปุ่ม ====== */
+document.getElementById("sheets").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const s = sheets.find(x => x.id === +b.dataset.sid);
+  if(!s) return;
+  const act = b.dataset.act;
 
-const d=document.createElement("div");
-d.className="sheet";
-d.id="sheet"+sheetCount;
-d.innerHTML=getSheetHTML(sheetCount);
-
-sheets.appendChild(d);
-
-setTimeout(()=>{
-document.getElementById("sheet"+sheetCount)
-.scrollIntoView({behavior:"smooth"});
-},100);
-}
-
-function calcTotal(){
-
-let t=0;
-
-document.querySelectorAll("input:checked").forEach(e=>{
-const p=+e.value.split("|")[1];
-if(!isNaN(p)) t+=p;
+  if(act === "mode") s.mode = b.dataset.v;
+  else if(act === "dough") s.dough = b.dataset.v;
+  else if(act === "toggle"){
+    const key = b.dataset.key, i = +b.dataset.i, arr = s[key];
+    if(arr.includes(i)) arr.splice(arr.indexOf(i), 1);
+    else if(arr.length >= LIMIT[key]){ toast(`เลือกได้ไม่เกิน ${LIMIT[key]} อย่าง`, true); return; }
+    else arr.push(i);
+    if(key === "jams" && arr.length) s.noJam = false;
+    if(key === "sauces" && arr.length) s.noSauce = false;
+  }
+  else if(act === "noJam"){ s.noJam = !s.noJam; if(s.noJam) s.jams = []; }
+  else if(act === "noSauce"){ s.noSauce = !s.noSauce; if(s.noSauce) s.sauces = []; }
+  else if(act === "rec") s.rec = (s.rec === +b.dataset.i) ? null : +b.dataset.i;   // กดซ้ำ = ยกเลิก
+  else if(act === "qty") s.qty = Math.min(20, Math.max(1, s.qty + +b.dataset.v));
+  else if(act === "del"){
+    if(!confirm("ลบแผ่นนี้?")) return;
+    sheets = sheets.filter(x => x !== s);
+  }
+  render();
 });
 
-total.textContent=t;
-
+function addSheet(noScroll){
+  sheets.push(newSheet());
+  render();
+  if(noScroll === true) return;
+  const last = sheets[sheets.length-1];
+  setTimeout(() => document.getElementById("s"+last.id).scrollIntoView({behavior:"smooth", block:"start"}), 50);
 }
 
-function randomMenu(){
-
-const i=sheetCount;
-
-document.querySelector(`input[name="flour${i}"][value="แป้งกรอบ|20"]`).checked=true;
-
-document.querySelectorAll(`input[name="jam${i}"]`).forEach(x=>x.checked=false);
-document.querySelectorAll(`input[name="topping${i}"]`).forEach(x=>x.checked=false);
-document.querySelectorAll(`input[name="sauce${i}"]`).forEach(x=>x.checked=false);
-
-[...document.querySelectorAll(`input[name="jam${i}"]`)]
-.sort(()=>0.5-Math.random()).slice(0,2).forEach(x=>x.checked=true);
-
-[...document.querySelectorAll(`input[name="topping${i}"]`)]
-.sort(()=>0.5-Math.random()).slice(0,Math.floor(Math.random()*5)+1)
-.forEach(x=>x.checked=true);
-
-[...document.querySelectorAll(`input[name="sauce${i}"]`)]
-.filter(x=>!x.value.startsWith("ไม่ราด"))
-.sort(()=>0.5-Math.random()).slice(0,2)
-.forEach(x=>x.checked=true);
-
-calcTotal();
-showPopup("🎲 สุ่มเมนูให้แล้ว");
-
+/* สุ่ม: แผ่นสุดท้าย สุ่มแนว หวาน หรือ คาว ให้รสเข้ากัน */
+function randomSheet(){
+  const s = sheets[sheets.length-1];
+  const pick = (list, filter, min, max) => {
+    const idx = list.map((x,i) => i).filter(i => filter(list[i]));
+    const n = min + Math.floor(Math.random() * (max - min + 1));
+    return idx.sort(() => Math.random() - .5).slice(0, n);
+  };
+  const salty = Math.random() < .5;
+  Object.assign(s, {mode:"custom", rec:null, noJam:false, noSauce:false, sweet:[], savory:[]});
+  s.jams   = pick(JAMS,   j => !!j.salty === salty, 1, salty ? 1 : 2);
+  if(salty) s.savory = pick(SAVORY, () => true, 2, 4);
+  else      s.sweet  = pick(SWEET,  () => true, 1, 3);
+  s.sauces = pick(SAUCES, x => !!x.salty === salty, 1, 2);
+  render();
+  document.getElementById("s"+s.id).scrollIntoView({behavior:"smooth", block:"start"});
+  toast(`🎲 สุ่มแนว${salty ? "คาว" : "หวาน"}ให้แล้ว`);
 }
 
-function getSheetHTML(i){
-
-return `
-
-<h2>🥞 แผ่นที่ ${i}</h2>
-
-<div class="section-title">⭐ เมนูแนะนำ</div>
-
-<div class="grid-2">
-
-<label class="option">
-<input type="radio" name="special${i}" value="เครปพิซซ่า (ไข่แฮมชีส)|50">
-เครปพิซซ่า (ไข่แฮมชีส) 50
-</label>
-
-<label class="option">
-<input type="radio" name="special${i}" value="ยำสาหร่ายปูอัดไข่กุ้ง|60">
-ยำสาหร่ายปูอัดไข่กุ้ง 60
-</label>
-
-<label class="option">
-<input type="radio" name="special${i}" value="ปูอัดสาหร่ายทาโกะยากิ|60">
-ปูอัดสาหร่ายทาโกะยากิ 60
-</label>
-
-<label class="option">
-<input type="radio" name="special${i}" value="นูเทลล่ากล้วยฝอยทอง|55">
-นูเทลล่ากล้วยฝอยทอง 55
-</label>
-</div>
-
-<div class="section-title">แป้ง (เลือก 1)</div>
-
-<div class="grid-2">
-<label class="option"><input type="radio" name="flour${i}" value="แป้งกรอบ|20">แป้งกรอบ (20)</label>
-<label class="option"><input type="radio" name="flour${i}" value="แป้งนิ่ม|20">แป้งนิ่ม (20)</label>
-</div>
-
-<div class="section-title">🍫 แยม (เลือกได้ 1–2)</div>
-<div class="grid-2">${jamList(i)}</div>
-
-<div class="section-title">🍌 ท็อปปิ้ง (เลือกได้ 1–5)</div>
-<div class="grid-2">${toppingList(i)}</div>
-
-<div class="section-title">🧀 ซอส (เลือกได้ 1–3)</div>
-<div class="grid-2">${sauceList(i)}</div>
-
-`;
-
+/* ====== สรุป ====== */
+function validate(){
+  for(let i = 0; i < sheets.length; i++){
+    const s = sheets[i];
+    if(s.mode === "rec" && s.rec === null) return `แผ่นที่ ${i+1}: เลือกเมนูแนะนำ 1 อย่าง`;
+    if(s.mode === "custom" && !s.jams.length && !s.noJam) return `แผ่นที่ ${i+1}: เลือกแยม หรือกด "ไม่ทาแยม"`;
+  }
+  return null;
 }
 
-function jamList(i){
+function buildText(){
+  const names = (key, s) => s[key].map(i => LISTS[key][i].n).join(", ");
+  let t = "🧾 สั่งเครป ซิทเครป\n";
+  const name = cName.value.trim(), time = cTime.value, note = cNote.value.trim();
+  if(name) t += `👤 ${name}\n`;
+  t += `⏰ รับ: ${time ? time + " น." : "เร็วที่สุด"}\n`;
 
-const jams=[
-["ช็อกโกแลต",0],["สตรอว์เบอร์รี",0],["วนิลา",0],["ใบเตย",0],
-["ส้ม",0],["ชาไทย",0],["บลูเบอร์รี",0],["กล้วย",0],["พริกเผา",0],["พิซซ่า",5],["นูเทลล่า",15]
-];
-
-return jams.map(j=>`
-
-<label class="option">
-<input type="checkbox" name="jam${i}" value="${j[0]}|${j[1]}">
-${j[0]} ${j[1]>0?`(+${j[1]})`:""}
-</label>
-
-`).join("");
-
+  sheets.forEach((s,i) => {
+    t += `\n🍽 แผ่นที่ ${i+1}${s.qty > 1 ? ` × ${s.qty}` : ""} — ${sheetPrice(s)} บาท\n`;
+    t += `🥞 ${s.dough}\n`;
+    if(s.mode === "rec"){
+      t += `⭐ ${ALL_RECS[s.rec].n}\n`;
+    } else {
+      const tops = [names("sweet", s), names("savory", s)].filter(Boolean).join(", ");
+      t += `🍫 แยม: ${s.noJam ? "ไม่ทาแยม" : names("jams", s)}\n`;
+      t += `🍌 ท็อปปิ้ง: ${tops || "-"}\n`;
+      t += `🧀 ซอส: ${s.noSauce ? "ไม่ราดซอส" : (names("sauces", s) || "สูตรร้าน")}\n`;
+    }
+  });
+  if(note) t += `\n📝 ${note}\n`;
+  t += `\n💰 รวม ${sheets.reduce((n,s) => n + s.qty, 0)} ชิ้น ${grandTotal()} บาท`;
+  t += `\n📌 สแกน QR ด้านล่างเพื่อชำระเงิน แล้วส่งสลิปในแชทนี้ได้เลย`;
+  return t;
 }
 
-function toppingList(i){
-
-const t=[
-["กล้วย",10],["ลูกเกด",10],["คอนเฟลก",5],["โกโก้ครั้นช์",5],["โอริโอ้บด",10],["น้ำตาลหลากสี",5],
-["ฝอยทอง",10],["เม็ดมะม่วง",10],["เยลลี่แดง",10],["มาร์ชเมลโล",10],
-["หมูหยอง",10],["ไส้กรอก",10],["ปูอัด",10],["ชีส",10],["ไข่",10],["แฮม",10],["ไข่กุ้ง",15],["ยำสาหร่าย",15],["สาหร่ายย่าง",10]
-];
-
-return t.map(x=>`
-
-<label class="option">
-<input type="checkbox" name="topping${i}" value="${x[0]}|${x[1]}">
-${x[0]} (+${x[1]})
-</label>
-
-`).join("");
-
-}
-
-function sauceList(i){
-
-const s=[
-["นมข้น",0],
-["ช็อกโกแลต",0],
-["ซอสพริก",0],
-["มายองเนส",0],
-["ซอสมะเขือเทศ",0],
-["ทาโกะยากิ",0],
-["น้ำสลัด",5],
-["ชีสดิป",10],
-["ไม่ราดซอส",0]
-];
-
-return s.map(x=>`
-
-<label class="option">
-<input type="checkbox" name="sauce${i}" value="${x[0]}|${x[1]}">
-${x[0]} ${x[1]>0?`(+${x[1]})`:""}
-</label>
-
-`).join("");
-
+function openSummary(){
+  const err = validate();
+  if(err){ toast(err, true); return; }
+  showPop("ตรวจรายการก่อนส่ง", buildText(), [
+    {label:"แก้ไข", cls:"btn-ghost", fn:closePop},
+    {label:"✅ ยืนยัน ส่งให้ร้าน", cls:"btn-send", fn:sendOrder},
+  ]);
 }
 
 async function sendOrder(){
-
-if(!liff.isInClient()){
-showPopup("กรุณาเปิดผ่าน LINE");
-return
+  const text = buildText();
+  if(!(window.liff && liffReady && liff.isInClient())){
+    showPop("กรุณาเปิดผ่าน LINE", "หน้านี้ต้องเปิดจากเมนูในแชท LINE ของร้านถึงจะส่งรายการได้\n\nหรือกดคัดลอกรายการ แล้วไปวางในแชทร้านเองก็ได้", [
+      {label:"ปิด", cls:"btn-ghost", fn:closePop},
+      {label:"📋 คัดลอกรายการ", cls:"btn-send", fn:() => copyText(text)},
+    ]);
+    return;
+  }
+  try{
+    await liff.sendMessages([
+      {type:"text", text},
+      {type:"image", originalContentUrl:QR_URL, previewImageUrl:QR_URL},
+    ]);
+    closePop();
+    toast("ส่งรายการแล้ว ขอบคุณค่ะ 💚");
+    setTimeout(() => liff.closeWindow(), 900);
+  }catch(e){
+    showPop("ส่งไม่สำเร็จ", "ลองปิดหน้านี้แล้วกดเมนู \"สั่งเครป\" จากแชทร้านอีกครั้ง\nหรือคัดลอกรายการไปวางในแชทเองก็ได้\n\n(" + (e.message || e) + ")", [
+      {label:"ปิด", cls:"btn-ghost", fn:closePop},
+      {label:"📋 คัดลอกรายการ", cls:"btn-send", fn:() => copyText(text)},
+    ]);
+  }
 }
 
-let totalPrice=0;
-let text="🧾 สรุปรายการสั่งเครป\n";
-
-for(let i=1;i<=sheetCount;i++){
-
-const special=document.querySelector(`input[name="special${i}"]:checked`);
-
-if(special){
-
-const [name,price]=special.value.split("|");
-
-totalPrice+=+price;
-
-text+=`
-🍽 แผ่นที่ ${i}
-⭐ เมนูพิเศษ: ${name}
-`;
-
-continue;
-
+function copyText(text){
+  const done = () => { closePop(); toast("คัดลอกแล้ว ไปวางในแชทร้านได้เลย"); };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback());
+  else fallback();
+  function fallback(){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove(); done();
+  }
 }
 
-if(
-!checkLimit(`jam${i}`,2,"แยม") ||
-!checkLimit(`topping${i}`,5,"ท็อปปิ้ง") ||
-!checkLimit(`sauce${i}`,3,"ซอส")
-) return;
+/* ====== ป๊อปอัป / แจ้งเตือน ====== */
+function showPop(title, text, btns){
+  popTitle.textContent = title;
+  popText.textContent = text;
+  popBtns.innerHTML = "";
+  popBtns.style.gridTemplateColumns = btns.length > 1 ? "1fr 1.6fr" : "1fr";
+  btns.forEach(b => {
+    const el = document.createElement("button");
+    el.className = "btn " + b.cls; el.textContent = b.label; el.onclick = b.fn;
+    popBtns.appendChild(el);
+  });
+  pop.classList.add("show");
+}
+function closePop(){ pop.classList.remove("show"); }
 
-const flour=document.querySelector(`input[name="flour${i}"]:checked`);
-
-if(!flour){
-showPopup(`กรุณาเลือกแป้ง แผ่นที่ ${i}`);
-return
+let toastTimer;
+function toast(msg, err){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = "toast", 2200);
 }
 
-const [fname,fprice]=flour.value.split("|");
-totalPrice+=+fprice;
+/* ====== เริ่มต้น ====== */
+let liffReady = false;
+function fitBar(){ document.body.style.paddingBottom = document.getElementById("bar").offsetHeight + 16 + "px"; }
+window.addEventListener("resize", fitBar);
 
-let jams=[],tops=[],sauces=[];
+addSheet(true);
+fitBar();
 
-document.querySelectorAll(`input[name="jam${i}"]:checked`).forEach(e=>{
-const [n,p]=e.value.split("|");
-jams.push(n);
-totalPrice+=+p;
-});
-
-document.querySelectorAll(`input[name="topping${i}"]:checked`).forEach(e=>{
-const [n,p]=e.value.split("|");
-tops.push(n);
-totalPrice+=+p;
-});
-
-document.querySelectorAll(`input[name="sauce${i}"]:checked`).forEach(e=>{
-sauces.push(e.value.split("|")[0]);
-});
-
-text+=`
-
-🍽 แผ่นที่ ${i}
-🥞 แป้ง: ${fname}
-🍫 แยม: ${jams.join(", ")||"-"}
-🍌 ท็อปปิ้ง: ${tops.join(", ")||"-"}
-🧀 ซอส: ${sauces.join(", ")||"-"}
-
-`;
-
-}
-
-text+=`
-💰 ราคารวมทั้งหมด: ${totalPrice} บาท
-📌 กรุณาชำระเงินโดยสแกน QR ด้านล่าง
-`;
-
-await liff.sendMessages([
-{type:"text",text},
-{type:"image",originalContentUrl:QR_URL,previewImageUrl:QR_URL}
-]);
-
-setTimeout(()=>liff.closeWindow(),900);
-
-}
-
+(async () => {
+  try{
+    if(!window.liff) throw new Error("โหลด LINE SDK ไม่ได้");
+    await liff.init({liffId: LIFF_ID});
+    liffReady = true;
+  }catch(e){
+    console.warn("LIFF init failed:", e);   // หน้ายังใช้งานได้ ส่งแบบคัดลอกแทน
+  }
+})();
 </script>
-
 </body>
 </html>
